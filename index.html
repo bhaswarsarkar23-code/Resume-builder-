@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResumeCraft — Free Resume Builder</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--brand:#4f46e5;--line:#e2e8f0;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:21px;font-weight:800;color:var(--brand)}header span{font-size:13px;color:var(--muted)}
+main{max-width:1400px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:minmax(320px,1fr) minmax(340px,1fr);gap:22px}
+.panel,.preview-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 28px #1720330a}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:22px 0 12px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+label{display:block;font-size:12px;font-weight:700;color:#475569;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:14px;background:white;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer;font-size:13px}
+.primary{background:var(--brand);color:white}.secondary{background:#eef2ff;color:#3730a3}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.paper{background:white;color:#1e293b;width:100%;min-height:760px;padding:38px 42px;border:1px solid #e2e8f0;box-shadow:0 5px 22px #0f172a12}
+.paper h1{font-size:28px;letter-spacing:.2px;margin:0 0 5px}.paper .headline{color:var(--brand);font-weight:700;margin-bottom:8px}
+.contact{font-size:11px;color:#64748b;border-bottom:2px solid var(--brand);padding-bottom:13px;line-height:1.7}
+.section{margin-top:20px}.section h3{font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--brand);border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin:0 0 9px}
+.section p{font-size:12px;line-height:1.55;white-space:pre-wrap;margin:4px 0}.entry{margin:0 0 10px}.entry strong{font-size:12px}.entry .meta{font-size:11px;color:#64748b}.template-modern .paper{border-top:8px solid var(--brand)}
+.template-classic .paper h1{font-family:Georgia,serif}.template-minimal .paper{box-shadow:none;border:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:850px){main{grid-template-columns:1fr}.paper{min-height:600px;padding:28px 24px}}
+@media print{body{background:white}header,main>.panel,.preview-head,footer{display:none!important}main{display:block;margin:0;padding:0}.preview-wrap{padding:0;border:0;box-shadow:none}.paper{border:0;box-shadow:none;min-height:auto;width:100%;padding:12mm 14mm}.template-modern .paper{border-top:6px solid var(--brand)}}
+</style>
+</head>
+<body>
+<header><div class="logo">✦ ResumeCraft</div><span>Build a professional resume for free</span></header>
+<main>
+<section class="panel">
+<h1>Create your resume</h1><p class="sub">Fill in your details. Your resume updates instantly on the right.</p>
+<label>Full name</label><input id="name" placeholder="e.g. Alex Morgan">
+<label>Professional title</label><input id="title" placeholder="e.g. Finance Intern / Marketing Graduate">
+<div class="row"><div><label>Email</label><input id="email" placeholder="alex@email.com"></div><div><label>Phone</label><input id="phone" placeholder="+91 98765 43210"></div></div>
+<label>Location / LinkedIn</label><input id="location" placeholder="Kolkata, India · linkedin.com/in/yourname">
+<label>Professional summary</label><textarea id="summary" placeholder="Write 2–4 lines about your strengths, goals and experience."></textarea>
+<h2>Education</h2><label>Degree / Course</label><input id="degree" placeholder="B.Com / ACCA / Higher Secondary">
+<div class="row"><div><label>Institution</label><input id="school" placeholder="Institution name"></div><div><label>Year</label><input id="eduYear" placeholder="2024–2026"></div></div>
+<h2>Experience</h2><label>Role and organisation</label><input id="role" placeholder="Finance Intern · ABC Company">
+<label>Dates</label><input id="dates" placeholder="Jun 2026 – Aug 2026">
+<label>Achievements / responsibilities</label><textarea id="experience" placeholder="Describe what you did. Use action verbs and measurable results where possible."></textarea>
+<h2>Skills</h2><label>Skills (separate with commas)</label><textarea id="skills" placeholder="Excel, Financial Analysis, Communication, PowerPoint"></textarea>
+<h2>Projects / Certifications</h2><label>Projects and certifications</label><textarea id="projects" placeholder="Project or certification name — one item per line"></textarea>
+<label>Choose a template</label><select id="template"><option value="modern">Modern</option><option value="classic">Classic</option><option value="minimal">Minimal</option></select>
+<div class="toolbar"><button class="primary" onclick="window.print()">Download PDF</button><button class="secondary" onclick="clearForm()">Clear form</button></div>
+<p class="small">Tip: In the print window, choose “Save as PDF”. This starter version stores no data on a server.</p>
+</section>
+<section class="preview-wrap">
+<div class="preview-head"><div><strong>Live preview</strong><div class="small">Your resume preview</div></div><button class="secondary" onclick="window.print()">Save as PDF ↗</button></div>
+<div id="preview" class="template-modern"><div class="paper">
+<h1 id="p-name">Your Name</h1><div class="headline" id="p-title">Your Professional Title</div>
+<div class="contact" id="p-contact">email@example.com · +91 00000 00000 · City, Country</div>
+<div class="section"><h3>Profile</h3><p id="p-summary">Add a short professional summary to introduce yourself.</p></div>
+<div class="section"><h3>Education</h3><div class="entry"><strong id="p-degree">Your course or degree</strong><div class="meta" id="p-school">Institution · Year</div></div></div>
+<div class="section"><h3>Experience</h3><div class="entry"><strong id="p-role">Your role / organisation</strong><div class="meta" id="p-dates">Dates</div><p id="p-experience">Add your responsibilities and achievements.</p></div></div>
+<div class="section"><h3>Skills</h3><p id="p-skills">Your skills will appear here.</p></div>
+<div class="section"><h3>Projects & Certifications</h3><p id="p-projects">Add relevant projects or certifications.</p></div>
+</div></div>
+</section>
+</main>
+<footer>ResumeCraft MVP · Free starter project · Keep your information accurate and up to date.</footer>
+<script>
+const fields=['name','title','email','phone','location','summary','degree','school','eduYear','role','dates','experience','skills','projects','template'];
+const defaults={name:'Your Name',title:'Your Professional Title',email:'email@example.com',phone:'+91 00000 00000',location:'City, Country',summary:'Add a short professional summary to introduce yourself.',degree:'Your course or degree',school:'Institution',eduYear:'Year',role:'Your role / organisation',dates:'Dates',experience:'Add your responsibilities and achievements.',skills:'Your skills will appear here.',projects:'Add relevant projects or certifications.'};
+function val(id){return document.getElementById(id).value.trim()}
+function setText(id,value,fallback){document.getElementById(id).textContent=value||fallback}
+function update(){
+ setText('p-name',val('name'),defaults.name);setText('p-title',val('title'),defaults.title);
+ const contact=[val('email'),val('phone'),val('location')].filter(Boolean).join(' · ');
+ setText('p-contact',contact,'email@example.com · +91 00000 00000 · City, Country');
+ setText('p-summary',val('summary'),defaults.summary);setText('p-degree',val('degree'),defaults.degree);
+ setText('p-school',[val('school'),val('eduYear')].filter(Boolean).join(' · '),'Institution · Year');
+ setText('p-role',val('role'),defaults.role);setText('p-dates',val('dates'),defaults.dates);
+ setText('p-experience',val('experience'),defaults.experience);setText('p-skills',val('skills'),defaults.skills);
+ setText('p-projects',val('projects'),defaults.projects);
+ const preview=document.getElementById('preview');preview.className='template-'+val('template');
+}
+fields.forEach(id=>document.getElementById(id).addEventListener('input',update));
+function clearForm(){fields.forEach(id=>{const el=document.getElementById(id);if(id==='template')el.value='modern';else el.value=''});update()}
+update();
+</script>
+</body>
+</html>
