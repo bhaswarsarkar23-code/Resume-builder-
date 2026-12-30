@@ -1,19 +1,11 @@
-ResumeCraft — Free Resume Builder
+ResumeCraft Pro
 
-HOW TO PUBLISH ON NETLIFY
-1. Extract the ZIP file on your phone or computer.
-2. Open Netlify and go to your team/site dashboard.
-3. Choose Add new project / Add new site, then Deploy manually (wording may vary).
-4. Upload the extracted folder named "resumecraft" or drag the index.html file/folder into the deploy area.
-5. When deployment finishes, open the generated Netlify URL.
+A browser-based resume builder with live preview, six templates, local autosave, resume readiness checks, and premium A4 print/PDF styling.
 
-HOW TO USE
-- Open your website URL.
-- Fill in the form; the preview updates automatically.
-- Choose a template.
-- Tap Download PDF and select "Save as PDF" in the print dialog.
+How to use:
+1. Open index.html in Chrome or another modern browser.
+2. Enter your details and choose a template.
+3. Select Download PDF.
+4. In the print dialog, choose Save as PDF, paper size A4, scale 100%, and turn off browser headers/footers for a clean document.
 
-NOTES
-- This is a static website. No login, paid service, database, or API is required.
-- Resume details are processed in the visitor's browser and are not sent to a server by this page.
-- PDF export uses the browser's built-in Print / Save as PDF feature.
+Your resume details are stored locally in the browser and are not uploaded to a server.

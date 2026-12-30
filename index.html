@@ -34,6 +34,30 @@ input:focus,textarea:focus,select:focus{border-color:#6d98d2;box-shadow:0 0 0 3p
 #resume{box-shadow:0 10px 30px rgba(28,48,76,.12)}
 .ats{background:#fbfcfe}
 @media(max-width:560px){.editor{padding:15px}.layout{margin-top:12px}}
+
+/* Premium A4 PDF output */
+@page{size:A4;margin:0}
+@media print{
+  html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important}
+  body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  header,.editor,.preview-top,.ats,.foot,.toast{display:none!important}
+  .layout{display:block!important;width:210mm!important;max-width:none!important;margin:0!important;padding:0!important}
+  .preview-card{display:block!important;width:210mm!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;position:static!important}
+  .preview-wrap{display:block!important;width:210mm!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;border-radius:0!important;background:#fff!important}
+  #resume{display:block!important;width:210mm!important;max-width:none!important;min-height:297mm!important;margin:0!important;padding:17mm 18mm 16mm!important;box-shadow:none!important;border-radius:0!important;background:#fff!important;color:#18263a!important;font-family:Arial,Helvetica,sans-serif!important;font-size:10pt!important;line-height:1.48!important;overflow:visible!important}
+  #resume h1{font-size:27pt!important;line-height:1.08!important;letter-spacing:-.7pt!important;margin:0 0 4mm!important;color:#173b63!important}
+  #resume .role{font-size:10.5pt!important;letter-spacing:.35pt!important;margin:0 0 3mm!important;color:var(--accent)!important}
+  #resume .contact{font-size:8.2pt!important;line-height:1.65!important;padding:0 0 4mm!important;margin:0 0 4mm!important;border-bottom:1.4pt solid var(--accent)!important;color:#536276!important}
+  #resume h3{font-family:Arial,Helvetica,sans-serif!important;font-size:8.2pt!important;letter-spacing:1.25pt!important;margin:5mm 0 2mm!important;padding:0 0 1.5mm!important;border-bottom:.6pt solid #d8e0ea!important;color:var(--accent)!important;break-after:avoid-page;page-break-after:avoid}
+  #resume p{font-size:9pt!important;line-height:1.5!important;margin:1mm 0!important;color:#263449!important;white-space:pre-line!important;overflow-wrap:anywhere!important}
+  #resume .item{margin:0 0 3mm!important;break-inside:avoid-page;page-break-inside:avoid}
+  #resume .item strong{font-size:9.2pt!important;color:#172b45!important}
+  #resume .meta{font-size:8pt!important;color:#68788d!important;margin-top:1mm!important}
+  #resume .skills{font-size:9pt!important;line-height:1.7!important}
+  #resume section{break-inside:auto;page-break-inside:auto}
+  #resume section h3{orphans:3;widows:3}
+}
+
 </style></head>
 <body>
 <header><div class="brand"><span class="brand-mark">R</span>Resume<span>Craft</span></div><div class="header-right"><span class="tagline">Professional CVs. Clear career stories.</span><span class="privacy">● Private & free</span></div></header>
