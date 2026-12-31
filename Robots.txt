@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bhaswarsarkar23-code.github.io/Resume-builder-/sitemap.xml
