@@ -94,6 +94,39 @@ input:focus,textarea:focus,select:focus{border-color:#6d98d2;box-shadow:0 0 0 3p
 @media(max-width:560px){#resume.template-reference .ref-header{height:145px;padding:22px 18px 20px 170px}#resume.template-reference .ref-header h1{font-size:19px}#resume.template-reference .role{font-size:10px}#resume.template-reference .ref-body{grid-template-columns:34% minmax(0,1fr)}#resume.template-reference .ref-sidebar{padding:95px 12px 20px}#resume.template-reference .ref-photo-wrap{width:125px;height:125px;top:-78px;left:12px}#resume.template-reference .ref-main{padding:22px 14px}#resume.template-reference .ref-sidebar h3{font-size:11px}#resume.template-reference .ref-section-title h3{font-size:12px}#resume.template-reference .ref-main p,#resume.template-reference .ref-bullets li{font-size:8px}}
 @media print{@page{size:A4;margin:0}#resume.template-reference{width:210mm;max-width:none;min-height:297mm;padding:0}#resume.template-reference .ref-header{height:49.7mm;padding-left:83mm}#resume.template-reference .ref-body{grid-template-columns:64.8mm minmax(0,1fr);min-height:247.3mm}#resume.template-reference .ref-sidebar{padding-top:34mm}#resume.template-reference .ref-photo-wrap{width:50mm;height:50mm;top:-30mm;left:8mm}#resume.template-reference .ref-main{padding:9mm 10mm 8mm 8mm}}
 
+
+/* Final live-preview alignment: closer to the supplied two-column CV reference */
+#resume.template-reference{aspect-ratio:210/297;}
+#resume.template-reference .ref-header{height:23.6%;min-height:188px;padding-left:39.7%;}
+#resume.template-reference .ref-body{grid-template-columns:30.8% minmax(0,1fr);min-height:0;}
+#resume.template-reference .ref-sidebar{padding:130px 11% 35px 11.5%;}
+#resume.template-reference .ref-photo-wrap{width:23.7%;height:auto;aspect-ratio:1;top:-61.2%;left:11.8%;border-width:4px;}
+#resume.template-reference .ref-photo-wrap:after{content:'';display:block;position:absolute;width:42%;height:42%;left:29%;top:13%;border-radius:50%;background:#9aa4b2;font-size:0;}
+#resume.template-reference .ref-photo-wrap:before{content:'';position:absolute;width:66%;height:42%;left:17%;bottom:4%;border-radius:55% 55% 35% 35%;background:#9aa4b2;z-index:1;}
+#resume.template-reference .ref-photo-wrap img{position:relative;z-index:2}
+#resume.template-reference .ref-contact div{position:relative;padding-left:22px;min-height:16px}
+#resume.template-reference #v-phone:before{content:'☎';}
+#resume.template-reference #v-email:before{content:'✉';}
+#resume.template-reference #v-location:before{content:'●';}
+#resume.template-reference #v-link:before{content:'◎';}
+#resume.template-reference .ref-contact div:before{position:absolute;left:0;top:0;color:#303b4e;font-size:12px;font-weight:700}
+#resume.template-reference .ref-section-title{gap:13px}
+#resume.template-reference .ref-main section{margin-bottom:27px}
+#resume.template-reference .ref-sidebar h3,#resume.template-reference .ref-section-title h3{font-weight:800}
+@media(max-width:560px){
+ #resume.template-reference{aspect-ratio:auto;}
+ #resume.template-reference .ref-header{height:145px;min-height:145px;padding-left:43%;}
+ #resume.template-reference .ref-body{grid-template-columns:34% minmax(0,1fr);}
+ #resume.template-reference .ref-sidebar{padding:95px 12px 20px;}
+ #resume.template-reference .ref-photo-wrap{width:125px;height:125px;top:-78px;left:12px;}
+}
+@media print{
+ #resume.template-reference{aspect-ratio:auto;}
+ #resume.template-reference .ref-header{height:49.7mm;min-height:49.7mm;padding-left:83mm;}
+ #resume.template-reference .ref-body{grid-template-columns:64.8mm minmax(0,1fr);min-height:247.3mm;}
+ #resume.template-reference .ref-sidebar{padding:34mm 7mm 8mm;}
+ #resume.template-reference .ref-photo-wrap{width:50mm;height:50mm;top:-30mm;left:8mm;}
+}
 </style></head>
 <body>
 <header><div class="brand"><span class="brand-mark">R</span>Resume<span>Craft</span></div><div class="header-right"><span class="tagline">Professional CVs. Clear career stories.</span><span class="privacy">● Private & free</span></div></header>
